@@ -1,0 +1,96 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1glkufAb0J27fTUhfq7HZiiciV7Zf2SXWqhDO13WKjGQ",
+          "mode": "list",
+          "cachedResultName": "n8n 02",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1glkufAb0J27fTUhfq7HZiiciV7Zf2SXWqhDO13WKjGQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1glkufAb0J27fTUhfq7HZiiciV7Zf2SXWqhDO13WKjGQ/edit#gid=0"
+        },
+        "options": {}
+      },
+      "id": "5af31541-24b0-4230-8d55-2d3d579ef2c5",
+      "name": "Google Sheets Trigger",
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        32,
+        -96
+      ],
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "DMzX1uusmfA0TCuu",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "subject": "Login Alert",
+        "includeHtml": true,
+        "htmlMessage": "=Hello <b>{{Name}}</b>, <br><br> This is an automated alert. A new entry has been added to the sheet with your information. <br><br> Your details are: <br> <b>ID:</b> {{ID}} <br> <b>Email:</b> {{Email}} <br><br> If this is you, no action is required. <br><br> Thanks, Your Automation Team",
+        "message": "=Hello {{Name}},  This is an automated alert. A new entry has been added to the sheet with your information.  Your details are: ID: {{ID}} Email: {{Email}}  If this is you, no action is required.  Thanks, Your Automation Team",
+        "toList": [
+          "maimoonakhan4143@gmail.com"
+        ],
+        "additionalFields": {}
+      },
+      "id": "0eef45a1-b597-4ff5-bc17-17c40f65540d",
+      "name": "Send Gmail",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 1,
+      "position": [
+        336,
+        -96
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "VUK9V63vttb0JLH0",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1ee6dbeb-602a-4bcd-9e73-5a0e27bd95b9",
+  "meta": {
+    "instanceId": "8557881ed39cac4c51ac12968102094569bfdb10788319f03734059e70f3996c"
+  },
+  "id": "86m0vbwEDRsxlBSj",
+  "tags": []
+}
